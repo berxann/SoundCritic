@@ -1,149 +1,65 @@
-//importPart
-@import "../stuff/fonts";
-@import "../stuff/mixins";
-@import "../stuff/reset";
-@import "../stuff/variables";
-@import "../stuff/fonts";
+@use '../blocks/add/stats';
+@use '../blocks/add/score';
 
-//importBlocks
+.track-form { display: grid; gap: clamp(16px, 3vw, 26px); }
 
-@import "../blocks/add/stats";
-@import "../blocks/add/score";
-// @import "blocks/reviews";
-// @import "blocks/index/footer";
-//@import "blocks/";
-
-//scssRules
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  .container{
-    width: $containerWidth;
-    padding-right: 0;
-    padding-left: 0;
-    margin: 0 auto;
-    box-sizing: border-box;
-    font-family: 'Josefin Sans', sans-serif;
-  }
-body{
-    background-color: $bgColor;
-    padding-top: 36px;
-}
-  
-@include header;
-
-@include footer;
-
-
-#selectedFile{
-    background-color: rgba(#FFFFFF, 0.2);
-    height: 257px;
-    width: 257px;
-    border: 2px solid;
-    border-color: rgba($color: #D9D9D9, $alpha: 0.5);
-    border-radius: 16px;
-    margin-right: 64px;
+.song__wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 250px);
+    align-items: center;
+    gap: clamp(18px, 5vw, 54px);
+    padding: clamp(16px, 4vw, 34px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--surface);
 }
 
-.custom-file {
-	position: relative;
-	display: inline-block;
-}
-.custom-file span {
-	position: relative;
-	display: inline-block;
-	cursor: pointer;
-	outline: none;
-	text-decoration: none;
-	font-size: 20px;
-	vertical-align: middle;
-	color: rgb(255 255 255);
-	border-radius: 15px;
-	background-color: #A044FF;
-	line-height: 22px;
-	height: 40px;
-	padding: 10px 20px;
-	box-sizing: border-box;
-	border: none;
-	margin: 0;
-	transition: background-color 0.2s;
-    font-family: Benzin-Semibold, san;
-    width: 234px;
-    height: 105px;
+.song__text, .cover-field { display: grid; align-content: start; gap: 16px; min-width: 0; }
+.cover-field { gap: 8px; }
+
+.cover-box {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.55;
+    overflow: hidden;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    background: var(--canvas);
+    color: var(--muted);
     text-align: center;
-    padding-top: 30px;
-}
-.custom-file input[type=file] {
-	position: absolute;
-	z-index: -1;
-	opacity: 0;
-	display: block;
-	width: 0;
-	height: 0;
+    font-size: .9rem;
 }
 
-.title{
-    @include title;
-    margin-top: 36px;
-    font-size: 36px;
+.cover-box > * { grid-area: 1 / 1; }
+.cover-box img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
+.cover-box:has(img:not([hidden])) span { visibility: hidden; }
+
+.cover-field input[type="file"] {
+    width: 100%;
+    min-width: 0;
+    color: var(--muted);
+    font-size: .9rem;
 }
-.song{
-    margin-top: 56px;
-    &__wrapper{
-        padding-top:1px ;
-        background-image: url("../../img/images/addcard.png");
-        width: 1436px;
-        height: 367px;
-        padding-left: 45px;
-        padding-right: 51px;
-        padding-top: 54px;
-        padding-bottom: 54px;
-        position: relative;
-    }
-    form{
-        display: flex;
 
-    }
-    &__text{
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        margin-right: 71px;
-    }
-    &__input{
-        width: 710px;
-        height: 84px;
-        background-color: rgba(#FFFFFF, 0.2);
-        border: 1px solid;
-        border-color: rgba($color: #D9D9D9, $alpha: 0.5);
-        border-radius: 16px;
-        padding-left: 26px;
-        font-family: Benzin-Regular, sans-serif;
-        font-size: 24px;
-        color: white;
-        &::placeholder{
-            color: rgba($color: #FFFFFF, $alpha: 0.5);
-        }
-    
-    }
-
-
-}
-.btn-save{
-    width: 235px;
-    height: 105px;
-    font-family: Benzin-Semibold;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 33px;
-    background-image: $gradient;
-    color: white;
-    border: none;
-	border-radius: 15px;
+.cover-field input::file-selector-button {
+    min-height: 42px;
+    margin-right: 7px;
+    padding: 7px 10px;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background-color: var(--surface-raised);
+    color: var(--ink);
+    font: inherit;
     cursor: pointer;
-    position: absolute;
-    bottom: 65px;
-    right: 53px;
+}
+
+.cover-field input::file-selector-button:hover { border-color: var(--focus); }
+.cover-name { color: var(--muted); font-size: .87rem; overflow-wrap: anywhere; }
+.cover-name:empty { display: none; }
+
+.track-form__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; }
+
+@media (max-width: 620px) {
+    .song__wrapper { grid-template-columns: minmax(0, 1fr); }
+    .cover-box { width: min(100%, 260px); }
 }

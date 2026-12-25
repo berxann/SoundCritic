@@ -1,10 +1,19 @@
-<header class="header">
-    <a href="../html/index.html" class="header__logo"><img src="../img/icons/logoTheBest.png" alt="logo"></a>
-    <ul class="header__list">
-        <li><a href="#">Мои плейлисты</a></li>
-        <li><a href="../html/top.html">Топ песен</a></li>
-        <li><a href="../html/reviews.html">Рецензии</a></li>
-        <li><a href="../html/add.html">Добавить песню</a></li>
-        <li><a href="../html/login.html">Вход</a></li>
-    </ul>
+<header class="site-header">
+    <div class="container header">
+        <a href="index.html" class="header__logo" aria-label="SoundCritic — главная">
+            <img src="../img/icons/logoTheBest.png" width="190" height="89" alt="SoundCritic">
+        </a>
+        <button class="menu-toggle icon-button" type="button" aria-controls="primary-nav" aria-expanded="false" aria-label="Открыть меню" hidden>
+            <span class="menu-toggle__lines" aria-hidden="true"></span>
+        </button>
+        <nav class="site-nav" id="primary-nav" aria-label="Основная навигация">
+            <ul class="header__list">
+                <li><span class="nav-link" role="link" aria-disabled="true">Мои плейлисты</span></li>
+                <li><a class="nav-link" href="top.html">Топ песен</a></li>
+                <li><a class="nav-link" href="reviews.html">Рецензии</a></li>
+                <li><a class="nav-link" href="add.html">Добавить песню</a></li>
+                <li><a class="nav-link nav-link--account" href="login.html"><img src="../img/icons/user.png" width="20" height="20" alt="">Вход</a></li>
+            </ul>
+        </nav>
+    </div>
 </header>

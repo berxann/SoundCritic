@@ -1,32 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Регистрация — SoundCritic</title>
+    <link rel="stylesheet" href="../css/main/styles.css">
     <link rel="stylesheet" href="../css/main/register.css">
-    <title>Регистрация</title>
+    <script defer src="../js/site.js"></script>
 </head>
 <body>
-<section class="register">
-    <div class="container">
-        @@include("../parts/header.html")
-        <div class="register__wrapper">
-            <div class="register__title">Зарегистрируйтесь</div>
-            <form action="#" class="feed-form">
-                <input name="email" required type="email", placeholder="Введите e-mail">
-                <input name="password" required type="password", placeholder="Введите пароль">
-                <input name="second_password" required type="password", placeholder="Подтвердите пароль">
-                <button class="btn">Войти</button>
+    @@include('../parts/header.html')
+    <main class="container auth-shell">
+        <section class="auth-card" aria-labelledby="auth-title">
+            <h1 class="title" id="auth-title">Зарегистрируйтесь</h1>
+            <form method="post" action="#" data-demo-form="Регистрация сейчас доступна в деморежиме.">
+                <div class="form-field">
+                    <label for="email">E-mail</label>
+                    <input id="email" required type="email" autocomplete="username" placeholder="name@example.com">
+                </div>
+                <div class="form-field">
+                    <label for="password">Пароль</label>
+                    <input id="password" required type="password" autocomplete="new-password">
+                </div>
+                <div class="form-field">
+                    <label for="password-confirmation">Подтвердите пароль</label>
+                    <input id="password-confirmation" required type="password" autocomplete="new-password" data-password-confirmation>
+                </div>
+                <button type="submit" class="button" disabled>Зарегистрироваться</button>
+                <p class="form-status" role="status"></p>
             </form>
-            
-            <div class="register__text">
-                <div class="register__descr">Уже зарегистрированы?</div>
-                <a href="../html/login.html" class="register__link">Войти</a>
-            </div>
-        </div>
-    </div>
-<hr>
-    @@include("../parts/footer.html")
-    </section>
+            <p class="auth-switch">Уже зарегистрированы? <a href="login.html">Войти</a></p>
+        </section>
+    </main>
+    @@include('../parts/footer.html')
 </body>
 </html>

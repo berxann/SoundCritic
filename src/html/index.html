@@ -1,156 +1,138 @@
-<!Doctype html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <link rel="stylesheet" type="text/css" href="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css"/>
-    <link rel="stylesheet" href="../scss/styles.css">
-    <title>Sound Critic</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SoundCritic</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.css">
+    <link rel="stylesheet" href="../css/main/styles.css">
+    <script defer src="../js/site.js"></script>
+    <script defer src="https://code.jquery.com/jquery-1.11.0.min.js"></script>
+    <script defer src="https://code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
+    <script defer src="../js/script.js"></script>
 </head>
 <body>
-<section class="promo">
-    <div class="container">
-        @@include('../parts/header.html')
-        <div class="subheader">
-            <h1>Оцени свой <br> <span>любимый трек</span></h1>
-        </div>
-    </div>
-</section>
-<section class="best">
-    <div class="container">
-        <div class="title">Лучшее <br>
-            <span>за все время</span></div>  
-        <div class="best__wrapper">
-            <div class="best-item">
-                <img class="best-item__img" src="../img/images/newPerson.jpg" alt="img">
-                <div class="best-item__name"><a href="">New Person, Same Old Mistakes</a></div>
-                <div class="best-item__author"><a href="">Tame Impala</a></div>
-                <div class="best-item__wrapper">
-                    <img src="../img/images/treble.png" alt="treble">
-                    <div class="best-item__mark">59/60</div>
+    @@include('../parts/header.html')
+    <main>
+        <section class="promo" aria-labelledby="home-title">
+            <div class="container">
+                <h1 class="title" id="home-title">Оцени свой <span>любимый трек</span></h1>
+            </div>
+        </section>
+        <div class="container home-content">
+            <section class="section" aria-labelledby="best-title">
+                <div class="section-heading">
+                    <h2 class="section-title" id="best-title">Лучшее <span>за все время</span></h2>
                 </div>
-            </div>
-            <div class="best-item">
-                <img class="best-item__img" src="../img/images/blackVapor.png" alt="img">
-                <div class="best-item__name"><a href="#">Black Vapor</a></div>
-                <div class="best-item__author"><a href="#">Chali 2na, Krafty Kuts</a></div>
-                <div class="best-item__wrapper">
-                    <img src="../img/images/treble.png" alt="treble">
-                    <div class="best-item__mark">40/60</div>
-                </div>
-            </div>
-            <div class="best-item">
-                <img class="best-item__img" src="../img/images/myMishel.jpg" alt="img">
-                <div class="best-item__name"><a href="">Зима в сердце</a></div>
-                <div class="best-item__author"><a href="">Моя мишель</a></div>
-                <div class="best-item__wrapper">
-                    <img src="../img/images/treble.png" alt="treble">
-                    <div class="best-item__mark">01/60</div>
-                </div>
-            </div>
-            <div class="best-item">
-                <img class="best-item__img" src="../img/images/inclub.png" alt="img">
-                <div class="best-item__name"><a href="">В клубе</a></div>
-                <div class="best-item__author"><a href="">Тимати</a></div>
-                <div class="best-item__wrapper">
-                    <img src="../img/images/treble.png" alt="treble">
-                    <div class="best-item__mark">05/60</div>
-                </div>
-            </div>
-            <div class="best-item">
-                <img class="best-item__img" src="../img/images/asap rocky.png" alt="img">
-                <div class="best-item__name"><a href="">Fukk Sleep</a></div>
-                <div class="best-item__author"><a href="">A$AP ROCKY</a></div>
-                <div class="best-item__wrapper">
-                    <img src="../img/images/treble.png" alt="treble">
-                    <div class="best-item__mark">55/60</div>
-                </div>
-            </div>
-            <div class="best-item">
-                <img class="best-item__img" src="../img/images/plus.png" alt="img">
-                <div class="best-item__name">Добавить свой трек</div>
-            </div>
-        </div>
-    </div>
-</section>
-<section class="reviews">
-    <div class="container">
-        <div class="title">Рецензии</div>
-
-        <div class="reviews__wrapper">
-            <div class="reviews__item">
-                <div class="reviews__header">
-
-                    <div class="reviews__user">
-                        <div class="reviews__userimage"><img src="../img/images/pov1337.png" alt="avatar"></div>
-                        <div class="reviews__username">pov1337</div>
-                    </div>
-
-                    <div class="reviews__song">
-                        <div class="reviews__image"><img src="../img/images/etolove.png" alt="song"></div>
-                        <div class="reviews__rate-block">
-                            <div class="reviews__rate"><img src="../img/images/treble.png" alt="treble">0 / 3 / 5 / 1 / 10</div>
-                            <div class="reviews__song-name">Это любовь</div>
-                            <div class="reviews__song-author">Skryptonite</div>
+                <div class="best__wrapper">
+                    <article class="track-card">
+                        <img class="track-card__cover" src="../img/images/newPerson.jpg" alt="" width="300" height="300">
+                        <div class="track-card__body">
+                            <h3 class="track-card__name">New Person, Same Old Mistakes</h3>
+                            <p class="track-card__author">Tame Impala</p>
+                            <div class="track-card__score"><span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">59/60</span></div>
                         </div>
-                    </div>
-                </div>
-                <div class="reviews__text">
-                    Детство Сатору Фудзинума было наполнено странностями и мистическими видениями. Мальчишка мог видеть не только своё будущее, но и предугадывать катастрофы, которые могли бы привести к гибели людей. Малец не знал, как пользоваться своими способностями, но сейчас, будучи подростком, он умеет контролировать видения. У Сатору обычная жизнь и он долгое время подрабатывает мангакой. Вот только его работы редко принимают редактора, и парень часто расстраивается из-за этого. Однажды Фудзинума ехал на работу, и у него опять появилось видение. Благодаря уникальной способности он смог спасти ребёнка, которого чуть не сбил автобус.
-                </div>
-            </div>
-            <div class="reviews__item">
-                <div class="reviews__header">
-
-                    <div class="reviews__user">
-                        <div class="reviews__userimage"><img src="../img/images/berxanfof.jpg" alt="avatar"></div>
-                        <div class="reviews__username">berXanfof</div>
-                    </div>
-
-                    <div class="reviews__song">
-                        <div class="reviews__image"><img src="../img/images/hands.jpg" alt="song"></div>
-                        <div class="reviews__rate-block">
-                            <div class="reviews__rate"><img src="../img/images/treble.png" alt="treble">2 / 7 / 10 / 4 / 10</div>
-                            <div class="reviews__song-name">Let Her Go</div>
-                            <div class="reviews__song-author">Passenger</div>
+                    </article>
+                    <article class="track-card">
+                        <img class="track-card__cover" src="../img/images/blackVapor.png" alt="" width="300" height="300">
+                        <div class="track-card__body">
+                            <h3 class="track-card__name">Black Vapor</h3>
+                            <p class="track-card__author">Chali 2na, Krafty Kuts</p>
+                            <div class="track-card__score"><span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">40/60</span></div>
                         </div>
-                    </div>
-                </div>
-                <div class="reviews__text">
-                    Детство Сатору Фудзинума было наполнено странностями и мистическими видениями. Мальчишка мог видеть не только своё будущее, но и предугадывать катастрофы, которые могли бы привести к гибели людей. Малец не знал, как пользоваться своими способностями, но сейчас, будучи подростком, он умеет контролировать видения. У Сатору обычная жизнь и он долгое время подрабатывает мангакой. Вот только его работы редко принимают редактора, и парень часто расстраивается из-за этого. Однажды Фудзинума ехал на работу, и у него опять появилось видение. Благодаря уникальной способности он смог спасти ребёнка, которого чуть не сбил автобус.
-                </div>
-            </div>
-            <div class="reviews__item">
-                <div class="reviews__header">
-
-                    <div class="reviews__user">
-                        <div class="reviews__userimage"><img src="../img/images/tameImpala.jpg" alt="avatar"></div>
-                        <div class="reviews__username">ice</div>
-                    </div>
-
-                    <div class="reviews__song">
-                        <div class="reviews__image"><img src="../img/images/cantstop.jpg" alt="song"></div>
-                        <div class="reviews__rate-block">
-                            <div class="reviews__rate"><img src="../img/images/treble.png" alt="treble">1 / 1 / 2 / 8 / 10</div>
-                            <div class="reviews__song-name">Can't stop Won't stop</div>
-                            <div class="reviews__song-author">Meekz</div>
+                    </article>
+                    <article class="track-card">
+                        <img class="track-card__cover" src="../img/images/myMishel.jpg" alt="" width="300" height="300">
+                        <div class="track-card__body">
+                            <h3 class="track-card__name">Зима в сердце</h3>
+                            <p class="track-card__author">Моя мишель</p>
+                            <div class="track-card__score"><span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">01/60</span></div>
                         </div>
-                    </div>
+                    </article>
+                    <article class="track-card">
+                        <img class="track-card__cover" src="../img/images/inclub.png" alt="" width="300" height="300" loading="lazy">
+                        <div class="track-card__body">
+                            <h3 class="track-card__name">В клубе</h3>
+                            <p class="track-card__author">Тимати</p>
+                            <div class="track-card__score"><span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">05/60</span></div>
+                        </div>
+                    </article>
+                    <article class="track-card">
+                        <img class="track-card__cover" src="../img/images/asap rocky.png" alt="" width="300" height="300" loading="lazy">
+                        <div class="track-card__body">
+                            <h3 class="track-card__name">Fukk Sleep</h3>
+                            <p class="track-card__author">A$AP ROCKY</p>
+                            <div class="track-card__score"><span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">55/60</span></div>
+                        </div>
+                    </article>
+                    <a class="track-card track-card--add" href="add.html">
+                        <img src="../img/images/plus.png" alt="" width="54" height="54" loading="lazy">
+                        Добавить свой трек
+                    </a>
                 </div>
-                <div class="reviews__text">
-                    Детство Сатору Фудзинума было наполнено странностями и мистическими видениями. Мальчишка мог видеть не только своё будущее, но и предугадывать катастрофы, которые могли бы привести к гибели людей. Малец не знал, как пользоваться своими способностями, но сейчас, будучи подростком, он умеет контролировать видения. У Сатору обычная жизнь и он долгое время подрабатывает мангакой. Вот только его работы редко принимают редактора, и парень часто расстраивается из-за этого. Однажды Фудзинума ехал на работу, и у него опять появилось видение. Благодаря уникальной способности он смог спасти ребёнка, которого чуть не сбил автобус.
+            </section>
+            <section class="section carousel container--reading" data-carousel="reviews" data-reveal aria-labelledby="home-reviews-title">
+                <div class="section-heading">
+                    <h2 class="section-title" id="home-reviews-title">Рецензии</h2>
+                    @@include('../parts/carousel-controls.html')
                 </div>
-            </div>
+                <div class="carousel-track" id="home-reviews" data-carousel-track>
+                    <article class="review-card">
+                        <div class="review-card__header">
+                            <p class="review-card__user">
+                                <img class="review-card__avatar" src="../img/images/pov1337.png" loading="lazy" alt="" width="38" height="38">
+                                pov1337
+                            </p>
+                            <div class="review-card__song">
+                                <img class="review-card__cover" src="../img/images/etolove.png" loading="lazy" alt="" width="52" height="52">
+                                <div>
+                                    <h3 class="review-card__name">Это любовь</h3>
+                                    <p class="review-card__artist">Skryptonite</p>
+                                    <span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">0 / 3 / 5 / 1 / 10</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-card__text">Детство Сатору Фудзинума было наполнено странностями и мистическими видениями. Мальчишка мог видеть не только своё будущее, но и предугадывать катастрофы, которые могли бы привести к гибели людей. Малец не знал, как пользоваться своими способностями, но сейчас, будучи подростком, он умеет контролировать видения. У Сатору обычная жизнь и он долгое время подрабатывает мангакой. Вот только его работы редко принимают редактора, и парень часто расстраивается из-за этого. Однажды Фудзинума ехал на работу, и у него опять появилось видение. Благодаря уникальной способности он смог спасти ребёнка, которого чуть не сбил автобус.</p>
+                    </article>
+                    <article class="review-card">
+                        <div class="review-card__header">
+                            <p class="review-card__user">
+                                <img class="review-card__avatar" src="../img/images/berxanfof.jpg" loading="lazy" alt="" width="38" height="38">
+                                berXanfof
+                            </p>
+                            <div class="review-card__song">
+                                <img class="review-card__cover" src="../img/images/hands.jpg" loading="lazy" alt="" width="52" height="52">
+                                <div>
+                                    <h3 class="review-card__name">Let Her Go</h3>
+                                    <p class="review-card__artist">Passenger</p>
+                                    <span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">2 / 7 / 10 / 4 / 10</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-card__text">Детство Сатору Фудзинума было наполнено странностями и мистическими видениями. Мальчишка мог видеть не только своё будущее, но и предугадывать катастрофы, которые могли бы привести к гибели людей. Малец не знал, как пользоваться своими способностями, но сейчас, будучи подростком, он умеет контролировать видения. У Сатору обычная жизнь и он долгое время подрабатывает мангакой. Вот только его работы редко принимают редактора, и парень часто расстраивается из-за этого. Однажды Фудзинума ехал на работу, и у него опять появилось видение. Благодаря уникальной способности он смог спасти ребёнка, которого чуть не сбил автобус.</p>
+                    </article>
+                    <article class="review-card">
+                        <div class="review-card__header">
+                            <p class="review-card__user">
+                                <img class="review-card__avatar" src="../img/images/tameImpala.jpg" loading="lazy" alt="" width="38" height="38">
+                                ice
+                            </p>
+                            <div class="review-card__song">
+                                <img class="review-card__cover" src="../img/images/cantstop.jpg" loading="lazy" alt="" width="52" height="52">
+                                <div>
+                                    <h3 class="review-card__name">Can't stop Won't stop</h3>
+                                    <p class="review-card__artist">Meekz</p>
+                                    <span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">1 / 1 / 2 / 8 / 10</span>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="review-card__text">Детство Сатору Фудзинума было наполнено странностями и мистическими видениями. Мальчишка мог видеть не только своё будущее, но и предугадывать катастрофы, которые могли бы привести к гибели людей. Малец не знал, как пользоваться своими способностями, но сейчас, будучи подростком, он умеет контролировать видения. У Сатору обычная жизнь и он долгое время подрабатывает мангакой. Вот только его работы редко принимают редактора, и парень часто расстраивается из-за этого. Однажды Фудзинума ехал на работу, и у него опять появилось видение. Благодаря уникальной способности он смог спасти ребёнка, которого чуть не сбил автобус.</p>
+                    </article>
+                </div>
+            </section>
         </div>
-    </div>
-</section>
-<hr>
-@@include('../parts/footer.html')
-<script type="text/javascript" src="//code.jquery.com/jquery-1.11.0.min.js"></script>
-<script type="text/javascript" src="//code.jquery.com/jquery-migrate-1.2.1.min.js"></script>
-<script type="text/javascript" src="//cdn.jsdelivr.net/npm/slick-carousel@1.8.1/slick/slick.min.js"></script>
-<script src="../js/script.js"></script>
+    </main>
+    @@include('../parts/footer.html')
 </body>
 </html>

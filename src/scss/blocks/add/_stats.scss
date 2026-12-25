@@ -1,103 +1,81 @@
-.stats{
-    &__wrapper{
-        background-image: url("../../../img/images/statscard.png");
-        width: 1432px;
-        height: 634px;
-        margin-top: 56px;
-        position: relative;
-        padding-top: 31px;
-        padding-left: 57px;
-        padding-right: 57px;
-    }
-    &__wrap{
-        display: flex;
-        justify-content: space-between;
-        flex-wrap: wrap;
-    } 
-    &-card{
-        width: 630px;
-        border: 2px solid;
-        border-radius: 10px;
-        border-color: rgba($color: #D9D9D9, $alpha: .5);
-        height: 170px;
-        margin-bottom: 30px;
-        &_big{
-            width: 100%;
-            height: 170px;
-            border: 2px solid;
-            border-radius: 10px;
-            border-color: rgba($color: #D9D9D9, $alpha: .5);
-        }
-        &__title{
-            @include title;
-            margin-bottom: 42px;
-            font-size: 40px;
-        }
-        &-value {
-            display: block;
-            font-family: Benzin-Regular, sans-serif;
-            margin-left: 10px;
-            font-size: 24px;
-            font-weight: bold;
-            text-align: center;
-            margin-top: 20px;
-            color: white;
-        }
-        &-slider{
+.stats {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+.stats legend { margin-bottom: 14px; }
 
-            display: block;
-            -webkit-appearance: none;
-            width: 477px;
-            height: 10px;
-            background-image: $gradient;
-            border-radius: 5px;
-            outline: none;
-            margin: 0 auto;
-            position: relative;
-            &::-webkit-slider-thumb {
-                -webkit-appearance: none;
-                width: 50px;
-                height: 50px;
-                background:  url('../../../img/images/treble.png') center center no-repeat; /* Замените 'your-image.png' на путь к вашему изображению */
-                background-size: cover;
-                border-radius: 50%;
-                cursor: pointer;
-            }
-            &::before{
-                content: "0";
-                font-family: Benzin-Regular;
-                font-size: 36px;
-                font-weight: 400;
-                line-height: 50px;
-                letter-spacing: 0em;
-                text-align: left;
-                color: white; 
-                position: absolute;
-                left: -50px;
-                top: -23px; 
-            }
-            &::after{
-                content: "10";
-                font-family: Benzin-Regular;
-                font-size: 36px;
-                font-weight: 400;
-                line-height: 50px;
-                letter-spacing: 0em;
-                text-align: left;
-                color: white; 
-                position: absolute;
-                right: -65px;
-                top: -23px; 
-            }
-        }
-    }
-
+.stats__wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
 }
 
-.stats-card-slider::-moz-range-progress  {
-    background: #00ff00; /* Цвет слева от ползунка */
+.stats-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 4px 12px;
+    padding: 13px clamp(13px, 2.5vw, 22px);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background-color: var(--surface);
 }
-  
-.stats-card-slider::-ms-fill-upper {
-    background: #0000ff; /* Цвет справа от ползунка */
+
+.stats-card_big { grid-column: 1 / -1; }
+
+.stats-card label { line-height: 1.35; font-weight: 700; }
+.stats-card label span { color: var(--accent); }
+.stats-card-value {
+    min-width: 2.45ch;
+    color: var(--accent);
+    font-weight: 700;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+.stats-card-slider {
+    appearance: none;
+    grid-column: 1 / -1;
+    width: 100%;
+    margin: 0;
+    height: 26px;
+    border-radius: 9px;
+    background: transparent;
+    cursor: pointer;
+}
+
+.stats-card-slider::-webkit-slider-runnable-track {
+    height: 6px;
+    border-radius: 20px;
+    background: linear-gradient(to right, #d7a1f0 var(--fill, 50%), #554860 var(--fill, 50%));
+}
+
+.stats-card-slider::-moz-range-track {
+    height: 6px;
+    border-radius: 20px;
+    background: linear-gradient(to right, #d7a1f0 var(--fill, 50%), #554860 var(--fill, 50%));
+}
+
+.stats-card-slider::-webkit-slider-thumb {
+    appearance: none;
+    width: 19px;
+    height: 19px;
+    margin-top: -6px;
+    border: 2px solid #382345;
+    border-radius: 50%;
+    background-color: #f8cbff;
+}
+
+.stats-card-slider::-moz-range-thumb {
+    width: 17px;
+    height: 17px;
+    border: 2px solid #382345;
+    border-radius: 50%;
+    background-color: #f8cbff;
+}
+
+@media (max-width: 540px) {
+    .stats__wrapper { grid-template-columns: minmax(0, 1fr); }
 }

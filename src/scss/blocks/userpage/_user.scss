@@ -1,59 +1,43 @@
-.user{
-  padding-top: 36px;
-  @include header;
-  padding-bottom: 94px;
+.user__wrap {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(14px, 3vw, 30px);
+    padding: clamp(16px, 4vw, 34px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: radial-gradient(ellipse at 5% 0%, #372443, var(--surface) 64%);
 }
-.user{
-  background: $bgColor;
-  &__wrap{
-    margin-top: 88px;
-    display: flex;
-    align-items: center;
-  }
-  &__img > img{
-    width: 300px;
-    height: 300px;
-    border-radius: 100%;
-  }
-  &__name{
-    font-family: Benzin-Semibold, sans-serif;
-    font-size: 50px;
-    font-weight: 400;
-    line-height: 69px;
-    color: #FFFFFF;
-    margin-left: 49px;
-  }
-  &__rating{
-    margin-left: 130px;
-  }
-  &__item-review{
-    background-image: url('../../../img/images/usercard.png');
-    font-family: Benzin-Regular, sans-serif;
-    text-align: center;
-    display: flex;
-    align-items: center;
-    padding: 34px 22px;
-    margin-bottom: 22px;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 33px;
-    color: #FFFFFF;
-    width: 480px;
-    height: 97px;
-  }
-  &__item-song{
-    background-image: url('../../../img/images/usercard.png');
-    font-family: Benzin-Regular, sans-serif;
-    display: flex;
-    align-items: center;
-    padding: 34px 22px;
-    margin-bottom: 22px;
-    font-size: 24px;
-    font-weight: 400;
-    line-height: 33px;
-    color: #FFFFFF;
-    width: 480px;
-    height: 97px;
-  }
 
+.user__img img {
+    width: clamp(64px, 12vw, 108px);
+    height: clamp(64px, 12vw, 108px);
+    border: 2px solid var(--line);
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.user__name {
+    font-family: var(--heading);
+    font-size: clamp(23px, 5vw, 48px);
+    font-weight: 800;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+.user__rating {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 23px;
+    margin: 0;
+    color: var(--muted);
+    font-size: .86rem;
+}
+
+.user__rating div { display: flex; flex-direction: column-reverse; gap: 3px; }
+.user__rating dd { margin: 0; color: var(--accent); font-size: 1.35rem; font-weight: 700; }
+
+@media (max-width: 660px) {
+    .user__wrap { grid-template-columns: auto minmax(0, 1fr); }
+    .user__rating { grid-column: 1 / -1; }
 }

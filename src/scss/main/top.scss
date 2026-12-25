@@ -1,121 +1,24 @@
-//importPart
-@import "../stuff/fonts";
-@import "../stuff/mixins";
-@import "../stuff/reset";
-@import "../stuff/variables";
-@import "../stuff/fonts";
+.top__wrapper { display: grid; gap: 14px; }
 
-//importBlocks
-
-// @import "blocks/promo";
-// @import "blocks/best";
-// @import "blocks/reviews";
-// @import "blocks/index/footer";
-//@import "blocks/";
-
-
-
-
-//scssRules
-*{
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-  }
-  .container{
-    width: $containerWidth;
-    padding-right: 0;
-    padding-left: 0;
-    margin: 0 auto;
-    box-sizing: border-box;
-    font-family: 'Josefin Sans', sans-serif;
-  }
-
-
-@include header;
-
-@include footer;
-
-
-
-body{
-    background-color: #180F1A;
-    
+.top-item {
+    display: grid;
+    grid-template-columns: clamp(54px, 12vw, 110px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(10px, 3vw, 26px);
+    min-width: 0;
+    padding: clamp(12px, 2.5vw, 22px);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background-color: var(--surface);
 }
-hr{
-    margin-top: 50px;
-}
-.top{
 
-    padding-top: 36px;
-    
-    &__title{
-        @include title;
-    }
-    &__wrapper{
-        padding-top: 74px;
-        position: relative;
-    }
-    &-item{
-        padding-top: 19px;
-        padding-left: 14px;
-        padding-bottom: 27px;
-        background-image: url("../../img/images/topcard2.png");
-        width: 667px;
-        height: 200px;
-        display: flex;
-        margin: 0 auto;
-        margin-top: 31px;
-        position: relative;
-        &__albom{
-            width: 150px;
-            height: 150px;
-        }
-        &__treble{
-            width: 52px;
-            height: 58px;
-            position: absolute;
-            bottom: 20px;
-            right: 80px;
-        }
-        &__text{
-            margin-left: 17px;
-        }
-        &__name{
-            font-family: Benzin-Semibold, sans-serif;
-            font-size: 23px;
-            color: white;
-        }
-        &__author{
-            margin-top: 4px;
-            font-family: Benzin-Semibold, sans-serif;
-            font-size: 16px;
-            color: white;
-        }
-        &__link{
-            position: absolute;
-            bottom: 27px;
-            font-family: Benzin-Regular, sans-serif;
-            font-size: 18px;
-            color: white;
-        }
-        &__mark{
-            font-family: Benzin-Regular, sans-serif;
-            font-size: 24px;
-            color: white;
-            text-align: center;
-            transform: translateY(45%);
-        }
-        .circle{
-            width: 64px;
-            height: 64px;
-            border-radius: 100px;
-            background-color: #A044FF; /* Цвет кругового фона */
-            z-index: 1; /* Поместите круг под текст */
-            position: absolute;
-            right: 26px;
-            bottom: 17px;
-        }
-    }
+.top-item__cover { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 12px; }
+.top-item__name { font-size: clamp(1.02rem, 3vw, 1.4rem); line-height: 1.25; overflow-wrap: anywhere; }
+.top-item__author { margin-block: 4px; color: var(--muted); }
+.top-item__link { color: #b7aabc; font-size: .86rem; }
+.top-item .rating { font-size: clamp(.85rem, 2.3vw, 1.1rem); }
 
+@media (max-width: 410px) {
+    .top-item { grid-template-columns: 52px minmax(0, 1fr) auto; gap: 8px; }
+    .top-item .rating img { display: none; }
 }

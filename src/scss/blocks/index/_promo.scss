@@ -1,115 +1,59 @@
-.promo{
-  background: #000000;
-  background-image: url("../../img/images/bg3.gif");
-  background-repeat: no-repeat;
-  background-size: 1500px 700px;
-  background-position: 50% 80%;
-  height:836px;
-  padding-top: 36px;
-}
-.header{
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 89px;
-
-  &__logo > img{
-    height: 89px;
-    width: 190px;
-  }
-
-  &__list{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    list-style: none;
-
-    :last-child{
-    margin-right: 0;
-      margin-left: 20px;
-
-    ::before{
-      content: "";
-      background-image: url("../../img/icons/user.png");
-      width: 28px;
-      height: 28px;
-      background-size: 28px 28px;
-      position: absolute;
-      right: 100%;
-      bottom: 0;
-      display: block;
-      margin-right: 4px;
-      margin-bottom: -2px;
-    }
-  }
-
-    a{
-      font-family: Benzin-Regular, sans-serif;
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 19px;
-      color: #FFFFFF;
-      text-decoration: none;
-      text-transform: none;
-      margin-left: 0;
-    }
-
-    a:last-child {
-      display: flex;
-      align-items: center;
-      margin-left: 0;
-        img {
-        width: 28px;
-        height: 28px;
-        }
-    }
-    li{
-      margin-right: 41px;
-      position: relative;
-      padding-bottom: 5px;
-      margin-left: 0;
-        ::after{
-        content: '';
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 100%;
-        height: 2px;
-        display: block;
-        background-image: $gradient;
-        background-size: 0 100%
-      }
-
-      :hover::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        bottom: 0;
-        width: 100%;
-        height: 2px;
-        display: block;
-        animation: gradientAnimation 0.6s forwards;
-        }
-
-    }
-
-    @keyframes gradientAnimation {
-      from{
-        width: 0;
-      }
-      to {
-        background-size: 100% 100%;
-        width: 100%;
-      }
-    }
-  }
+.promo {
+    position: relative;
+    display: grid;
+    isolation: isolate;
+    align-items: start;
+    min-height: clamp(330px, 36vw, 485px);
+    padding-block: clamp(54px, 7vw, 104px) 118px;
+    overflow: hidden;
+    border-bottom: 1px solid var(--line);
+    background: radial-gradient(ellipse at 50% 70%, #27192d, var(--canvas) 72%);
+    text-align: center;
 }
 
-.subheader{
-  margin-top: 90px;
-  h1{
-   @include title;
-    font-family: Benzin-Bold, sans-serif;
-    font-weight: 800;
-  }
+.promo::before {
+    position: absolute;
+    z-index: -1;
+    inset: 34% 0 -12%;
+    background: url('../../img/images/bg3.gif') center / min(1100px, 125vw) auto no-repeat;
+    mix-blend-mode: screen;
+    opacity: .52;
+    content: '';
+}
+
+.promo::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 56%, #131018aa 100%);
+    content: '';
+}
+
+.promo .title {
+    max-width: 950px;
+    margin: 0 auto;
+    font-size: clamp(34px, 6vw, 76px);
+    line-height: 1.12;
+}
+
+.promo .title span {
+    display: block;
+    margin-top: .12em;
+    background: var(--gradient);
+    background-clip: text;
+    color: transparent;
+}
+
+.home-content { padding-block: clamp(36px, 5vw, 66px) clamp(60px, 8vw, 96px); }
+
+@media (max-width: 500px) {
+    .promo::before { inset: 48% -14% -6%; background-size: 155vw auto; }
+}
+
+@media (max-width: 380px) {
+    .promo .title { font-size: clamp(27px, 8.8vw, 34px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .promo::before { background-image: url('../../img/images/wave-still.jpg'); }
 }

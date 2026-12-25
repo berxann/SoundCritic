@@ -1,35 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Вход — SoundCritic</title>
+    <link rel="stylesheet" href="../css/main/styles.css">
     <link rel="stylesheet" href="../css/main/login.css">
-    <title>Вход</title>
+    <script defer src="../js/site.js"></script>
 </head>
 <body>
-    <section class="login">
-    <div class="container">
-        @@include("../parts/header.html")
-        <div class="login__wrapper">
-            <div class="login__title">Войдите</div>
-            <form action="#" class="feed-form">
-                <input name="email" required type="email", placeholder="Введите e-mail">
-                <input name="password" required type="password", placeholder="Введите пароль">
-                <img src="../img/images/sigma.gif" alt="sigma" class="login__img">
-                <button class="btn">Войти</button>
+    @@include('../parts/header.html')
+    <main class="container auth-shell">
+        <section class="auth-card" aria-labelledby="auth-title">
+            <h1 class="title" id="auth-title">Войдите</h1>
+            <form method="post" action="#" data-demo-form="Вход сейчас доступен в деморежиме.">
+                <div class="form-field">
+                    <label for="email">E-mail</label>
+                    <input id="email" required type="email" autocomplete="username" placeholder="name@example.com">
+                </div>
+                <div class="form-field">
+                    <label for="password">Пароль</label>
+                    <input id="password" required type="password" autocomplete="current-password">
+                </div>
+                <picture>
+                    <source media="(prefers-reduced-motion: reduce)" srcset="../img/images/login-still.jpg">
+                    <img class="login__img" src="../img/images/sigma.gif" alt="">
+                </picture>
+                <button type="submit" class="button" disabled>Войти</button>
+                <p class="form-status" role="status"></p>
             </form>
-
-            
-            <div class="login__text">
-                <div class="login__descr">Нет аккаунта?</div>
-                <a href="../html/register.html" class="login__link">Зарегистрироваться</a>
-            </div>
-        </div>
-
-    </div>
-    <hr>
-    @@include("../parts/footer.html")
-    </section>
-    
+            <p class="auth-switch">Нет аккаунта? <a href="register.html">Зарегистрироваться</a></p>
+        </section>
+    </main>
+    @@include('../parts/footer.html')
 </body>
 </html>

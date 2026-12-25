@@ -1,70 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Топ песен — SoundCritic</title>
+    <link rel="stylesheet" href="../css/main/styles.css">
     <link rel="stylesheet" href="../css/main/top.css">
-    <title>Топ</title>
+    <script defer src="../js/site.js"></script>
 </head>
 <body>
-    <section class="top">
-        <div class="container">
-            @@include("../parts/header.html")
-            <div class="top__title">Самый <span>топ</span></div>
-            <div class="top__wrapper">
-                <div class="top-item">
-                    <img class="top-item__albom" src="../img/images/asap rocky.png" alt="asap">
-                    <div class="top-item__text">
-                        <div class="top-item__name">Fukk Sleep</div>
-                        <div class="top-item__author">A$AP ROCKY</div>
-                        <a href="#" class="top-item__link">посмотреть рецензии</a>
-                    </div>
-                    <img src="../img/images/treble.png" alt="treble" class="top-item__treble">
-                    <div class="circle">
-                        <div class="top-item__mark">55</div>
-                    </div>
+    @@include('../parts/header.html')
+    <main class="container container--reading page-shell">
+        <h1 class="title">Самый <span>топ</span></h1>
+        <div class="top__wrapper">
+            <article class="top-item">
+                <img class="top-item__cover" src="../img/images/asap rocky.png" alt="" width="110" height="110">
+                <div>
+                    <h2 class="top-item__name">Fukk Sleep</h2>
+                    <p class="top-item__author">A$AP ROCKY</p>
+                    <span class="top-item__link" role="link" aria-disabled="true">Посмотреть рецензии</span>
                 </div>
-                <div class="top-item">
-                    <img class="top-item__albom" src="../img/images/asap rocky.png" alt="asap">
-                    <div class="top-item__text">
-                        <div class="top-item__name">Fukk Sleep</div>
-                        <div class="top-item__author">A$AP ROCKY</div>
-                        <a href="#" class="top-item__link">посмотреть рецензии</a>
-                    </div>
-                    <img src="../img/images/treble.png" alt="treble" class="top-item__treble">
-                    <div class="circle">
-                        <div class="top-item__mark">55</div>
-                    </div>
+                <span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">55</span>
+            </article>
+            <article class="top-item">
+                <img class="top-item__cover" src="../img/images/asap rocky.png" alt="" width="110" height="110">
+                <div>
+                    <h2 class="top-item__name">Fukk Sleep</h2>
+                    <p class="top-item__author">A$AP ROCKY</p>
+                    <span class="top-item__link" role="link" aria-disabled="true">Посмотреть рецензии</span>
                 </div>
-                <div class="top-item">
-                    <img class="top-item__albom" src="../img/images/asap rocky.png" alt="asap">
-                    <div class="top-item__text">
-                        <div class="top-item__name">Fukk Sleep</div>
-                        <div class="top-item__author">A$AP ROCKY</div>
-                        <a href="#" class="top-item__link">посмотреть рецензии</a>
-                    </div>
-                    <img src="../img/images/treble.png" alt="treble" class="top-item__treble">
-                    <div class="circle">
-                        <div class="top-item__mark">55</div>
-                    </div>
+                <span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">55</span>
+            </article>
+            <article class="top-item">
+                <img class="top-item__cover" src="../img/images/asap rocky.png" alt="" width="110" height="110">
+                <div>
+                    <h2 class="top-item__name">Fukk Sleep</h2>
+                    <p class="top-item__author">A$AP ROCKY</p>
+                    <span class="top-item__link" role="link" aria-disabled="true">Посмотреть рецензии</span>
                 </div>
-                <div class="top-item">
-                    <img class="top-item__albom" src="../img/images/asap rocky.png" alt="asap">
-                    <div class="top-item__text">
-                        <div class="top-item__name">Fukk Sleep</div>
-                        <div class="top-item__author">A$AP ROCKY</div>
-                        <a href="#" class="top-item__link">посмотреть рецензии</a>
-                    </div>
-                    <img src="../img/images/treble.png" alt="treble" class="top-item__treble">
-                    <div class="circle">
-                        <div class="top-item__mark">55</div>
-                    </div>
+                <span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">55</span>
+            </article>
+            <article class="top-item">
+                <img class="top-item__cover" src="../img/images/asap rocky.png" alt="" width="110" height="110">
+                <div>
+                    <h2 class="top-item__name">Fukk Sleep</h2>
+                    <p class="top-item__author">A$AP ROCKY</p>
+                    <span class="top-item__link" role="link" aria-disabled="true">Посмотреть рецензии</span>
                 </div>
-            </div>
-
+                <span class="rating"><img src="../img/images/treble.png" alt="" width="17" height="17">55</span>
+            </article>
         </div>
-    </section>
-    <hr>
-    @@include("../parts/footer.html")   
+    </main>
+    @@include('../parts/footer.html')
 </body>
 </html>
